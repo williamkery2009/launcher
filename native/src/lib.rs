@@ -19,11 +19,14 @@ async fn run(dir:&str,port:u16,code:&str,action:i32)->Result<String,E>{
    return Ok("Paired. Enter the separate connection port.".into())
  }
  let mut conn=Connection::connect_tls(transport,key,HostBanner::Features(&[Feature::ShellV2]),ConnectionConfig::new(),&tls).await?;
+ let layer_command;
  let command=match action {
   1=>"cmd game list-modes com.krafton.bgmilite; cmd game list-configs com.krafton.bgmilite",
   2=>"cmd game mode performance com.krafton.bgmilite && cmd game list-modes com.krafton.bgmilite",
   3=>"cmd game mode standard com.krafton.bgmilite && cmd game list-modes com.krafton.bgmilite",
   4=>"cmd game mode battery com.krafton.bgmilite && cmd game list-modes com.krafton.bgmilite",
+  5=> "dumpsys SurfaceFlinger --list",
+  6=> { if !code.contains("com.krafton.bgmilite") || code.len()>512 || code.contains('\n') || code.contains('\r') {return Err("Invalid game layer".into());} layer_command=format!("dumpsys SurfaceFlinger --latency '{}'",code.replace("\'","'\\\''")); &layer_command },
   _=>return Err("Unknown action".into())
  };
  let mut rx=vec![0;65536];
