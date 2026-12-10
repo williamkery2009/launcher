@@ -1,0 +1,4 @@
+plugins { id 'com.android.application' }
+android { namespace 'com.apex.launcher'; compileSdk 35
+ defaultConfig { applicationId 'com.apex.launcher'; minSdk 29; targetSdk 35; versionCode 3; versionName '2.0-air' }
+}
