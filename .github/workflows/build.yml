@@ -9,6 +9,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - run: sdkmanager "ndk;27.2.12479018" "platforms;android-35"
+      - run: cargo install cargo-ndk --locked
+      - run: cargo ndk -t arm64-v8a -p 30 -o ../app/src/main/jniLibs build --release
+        working-directory: native
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'

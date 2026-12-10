@@ -1,5 +1,3 @@
-# APEX X 2.0 AIR
-Native Android launcher for BGMI Air (com.krafton.bgmilite). No root, Shizuku, overlays, internet permission, or background services. Telemetry polling stops when the activity pauses. Xiaomi Security shortcut opens its main activity if exposed; Game Turbo setup is manual. Checklist entries are user confirmations, not verified system settings. Battery saver and thermal status are measured. Display refresh is the launcher display, not game FPS. Optional DND needs permission; return to APEX to clear its session rule (or use system DND settings if APEX is killed). Android 15+ uses an app-specific DND rule. No game files, CPU clocks or thermal limits are modified.
-
-## Build
-Run Build APEX APK under Actions, download APEX-debug artifact and install app-debug.apk. Alternatively use Gradle 8.11.1, JDK 17 and Android SDK 35: gradle assembleDebug.
+# APEX X v3 AIR — experimental
+90 FPS target, not guaranteed. Rust JNI local ADB client via libadb 0.9.0. ARM64 only. No Shizuku, root, external PC or game modifications.
+Enable wireless debugging on trusted Wi-Fi; use split-screen to keep pairing dialog visible. Enter pairing port and code, then separate connection port. Port changes when debugging restarts. Inspect modes first. Boost & Launch requests Android native performance mode and displays response. Standard/Battery buttons explicitly select those modes; no automatic restoration of prior mode. Disable debugging when finished, and forget APEX in paired devices to revoke access. Keys live in private app storage. Only local loopback and fixed commands supported. No FPS cap intervention or forced clocks. Build via Actions; device support and FPS gains require testing.
