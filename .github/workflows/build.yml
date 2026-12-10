@@ -2,7 +2,7 @@ name: Build APEX APK
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -13,7 +13,9 @@ jobs:
         with:
           targets: aarch64-linux-android
       - uses: android-actions/setup-android@v3
-      - run: sdkmanager "ndk;27.2.12479018" "platforms;android-35"
+        with:
+          packages: 'platform-tools'
+      - run: sdkmanager "ndk;27.2.12479018" "platforms;android-35" "build-tools;35.0.0"
       - run: cargo install cargo-ndk --locked
       - run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
